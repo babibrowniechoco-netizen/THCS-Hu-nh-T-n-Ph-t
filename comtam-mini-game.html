@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8efe5">
+<title>Tiệm Cơm Tấm Sài Gòn</title>
+<style>
+:root{--ink:#35251d;--muted:#88766a;--brown:#75462f;--brown2:#543322;--cream:#fbf5ed;--paper:#fffdf9;--line:#eadbca;--orange:#d88a42;--green:#577b55}
+*{box-sizing:border-box}body{margin:0;background:#f7f0e7;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}.site{max-width:1120px;margin:auto;padding:0 22px 34px}
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e9ddcf}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.02em}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#75462f;color:white}.brand-mark svg{width:25px}
+.toplinks{display:flex;gap:22px;color:#806c5e;font-size:13px;font-weight:650}.toplinks span:first-child{color:var(--brown)}
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;min-height:300px;margin:23px 0 19px;overflow:hidden;border-radius:22px;background:linear-gradient(115deg,#593723,#8d5636 58%,#bd8050);color:#fff;box-shadow:0 14px 32px #5937231b}
+.hero-copy{position:relative;z-index:1;padding:35px 36px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid #ffffff48;border-radius:30px;color:#ffead3;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow i{width:7px;height:7px;border-radius:50%;background:#f4b85f}
+h1{max-width:470px;margin:15px 0 9px;font:800 clamp(32px,5vw,52px)/1.02 Georgia,serif;letter-spacing:-.04em}.hero-copy p{max-width:390px;margin:0;color:#f4e5d7;font-size:14px}.hero-cta{display:inline-flex;margin-top:21px;padding:10px 16px;border-radius:30px;background:#f4c17c;color:#50301e;font-weight:850;font-size:12px}
+.hero-art{position:absolute;right:0;bottom:0;width:53%;height:100%;min-width:390px}
+.hero-art svg{width:100%;height:100%;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:#fffdf9}.stat-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#f6e8d9;font-size:20px}.stat small{display:block;color:var(--muted);font-size:11px;font-weight:700}.stat b{display:block;margin-top:2px;font-size:18px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:27px 0 13px}.section-head h2{margin:0;font:750 24px/1.1 Georgia,serif}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.open-tag{padding:6px 10px;border-radius:20px;background:#eaf0e5;color:#4d7049;font-size:11px;font-weight:800}
+.game-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.75fr);gap:16px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:0 5px 18px #50331b08}.panel-inner{padding:19px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.panel-title h3{margin:0;font:750 19px Georgia,serif}.step{color:#a18b7c;font-size:11px;font-weight:800;letter-spacing:.08em}
+.order-box{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:#f8efe4}.customer-avatar{flex:0 0 54px;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#e9d4bd;font-size:30px}.order-box small{display:block;color:#9a7458;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.order-box strong{display:block;margin:2px 0;font-size:15px}.order-box p{margin:0;color:#79685c;font-size:12px}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dish{position:relative;min-width:0;min-height:132px;padding:10px 9px;border:1px solid #ecdfd1;border-radius:14px;background:#fffdfa;color:var(--ink);text-align:left;cursor:pointer;transition:.16s}.dish:hover{transform:translateY(-2px);border-color:#cda987;box-shadow:0 7px 14px #59372312}.dish.on{border:2px solid #65835b;background:#f0f5eb;padding:9px 8px}.dish:disabled{cursor:default;opacity:.75}.dish-art{display:grid;place-items:center;height:65px;margin-bottom:6px;border-radius:10px;background:linear-gradient(145deg,#f9eddf,#f1dfca);font-size:35px}.dish:nth-child(2) .dish-art{background:linear-gradient(145deg,#f6e2d2,#e8c2a4)}.dish:nth-child(3) .dish-art{background:linear-gradient(145deg,#faf0d7,#f1dfad)}.dish:nth-child(4) .dish-art{background:linear-gradient(145deg,#edf1df,#dce8c9)}.dish:nth-child(5) .dish-art{background:linear-gradient(145deg,#f3e9db,#e7d4ba)}.dish:nth-child(6) .dish-art{background:linear-gradient(145deg,#e5eee8,#cdded2)}.dish-name{display:block;font-size:12px;font-weight:800}.dish-price{display:block;margin-top:2px;color:#9b765d;font-size:11px}.check{position:absolute;top:7px;right:7px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:#64805b;color:white;font-size:12px;opacity:0}.dish.on .check{opacity:1}
+.plate-box{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:15px;margin-top:14px;padding:12px;border:1px dashed #ddc9b4;border-radius:14px;background:#fcf7f0}.plate-art{width:112px;height:92px;display:grid;place-items:center}.plate-art svg{width:100%;height:100%}.plate-copy b{font:750 14px Georgia,serif}.plate-copy p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:0 17px;border:0;border-radius:11px;background:var(--brown);color:white;font:800 12px system-ui;cursor:pointer;transition:.15s}.btn:hover{background:var(--brown2);transform:translateY(-1px)}.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}.btn-light{border:1px solid #e7d7c7;background:#fffaf4;color:#79553e}.btn-light:hover{background:#f5e9dc;color:#69442f}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.message{min-height:23px;margin:10px 0 0;color:var(--green);font-size:12px;font-weight:750}
+.pay-panel{position:sticky;top:14px}.pay-banner{padding:18px 19px;border-radius:17px 17px 0 0;background:#f4e8d9}.pay-banner small{color:#99765b;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.pay-banner h3{margin:4px 0 0;font:750 22px Georgia,serif}.bill{padding:4px 19px 12px}.bill p{display:flex;justify-content:space-between;gap:10px;padding:10px 0;margin:0;border-bottom:1px solid #f0e7dd;color:#8b796c;font-size:12px}.bill b{color:var(--ink);font-size:13px}.bill p.total{color:var(--ink);font-weight:800}.bill p.total b{font-size:19px;color:var(--brown)}
+.cash-area{padding:0 19px 19px}.cash-area h4{margin:10px 0;color:#594234;font-size:12px}.cashbox{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.cash{min-height:42px;border:1px solid #e7d7c7;border-radius:10px;background:#fffaf4;color:#65432e;font-size:12px;font-weight:850;cursor:pointer}.cash:hover{border-color:#b88b68;background:#f8eee3}.cash:disabled{opacity:.45;cursor:not-allowed}.cashmsg{min-height:34px;margin:10px 0 0;color:var(--green);font-size:11px;font-weight:750}.next{width:100%;margin-top:5px}
+.footer{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding:17px 3px;border-top:1px solid #e8dbce;color:#9b8879;font-size:11px}.footer b{color:#79553e}
+@media(max-width:760px){.site{padding:0 13px 24px}.topbar{height:59px}.toplinks{gap:11px;font-size:11px}.hero{min-height:260px;margin-top:14px}.hero-copy{padding:26px 23px}.hero-art{right:-75px;width:65%;opacity:.8}.hero-copy p{max-width:280px}.game-grid{grid-template-columns:1fr}.pay-panel{position:static}.stats{gap:8px}.stat{padding:11px 9px;gap:8px}.stat-icon{width:32px;height:32px;font-size:16px}.stat b{font-size:15px}.stat small{font-size:9px}}
+@media(max-width:480px){.toplinks span:nth-child(2){display:none}.hero{min-height:290px}.hero-copy{padding:24px 19px}.hero-art{right:-110px;bottom:-3px;width:85%;height:75%;opacity:.72}.hero-copy p{max-width:250px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{display:block;text-align:center}.stat-icon{margin:0 auto 6px}.section-head h2{font-size:21px}.menu{grid-template-columns:repeat(2,minmax(0,1fr))}.dish{min-height:125px}.plate-box{grid-template-columns:88px 1fr}.plate-art{width:88px}.panel-inner{padding:14px}.footer{flex-direction:column}}
+.kitchen-scene{margin:16px 0 18px;overflow:hidden;border:1px solid #6e4934;border-radius:16px;background:linear-gradient(145deg,#49372b,#211a16);box-shadow:0 10px 22px #40261920}.kitchen-topline{display:flex;justify-content:space-between;gap:10px;padding:12px 15px;border-bottom:1px solid #ffffff20;color:#f8e6d3}.kitchen-topline b{font:700 14px Georgia,serif}.kitchen-topline span{color:#f2b66d;font-size:10px;font-weight:850;letter-spacing:.1em}.kitchen-art{display:block;width:100%;height:auto;max-height:255px;background:radial-gradient(ellipse at 50% 55%,#a85d2c55,transparent 35%),linear-gradient(#594333,#2c211b)}.kitchen-caption{display:flex;flex-wrap:wrap;gap:8px;padding:10px 13px;background:#1d1714;color:#e7d1bd}.kitchen-caption span{padding:6px 9px;border:1px solid #ffffff20;border-radius:30px;font-size:10px;font-weight:700}.dish-art{display:grid;place-items:center;height:78px;margin-bottom:7px;overflow:hidden;border-radius:10px;background:radial-gradient(ellipse at 50% 80%,#d9b99a,#fffaf3 72%)}.dish-art svg{width:100%;height:100%;filter:drop-shadow(0 5px 4px #4b2d2030)}.dish:nth-child(2) .dish-art{background:radial-gradient(ellipse,#c98d66,#fff8f1 72%)}.dish:nth-child(3) .dish-art{background:radial-gradient(ellipse,#dfc28a,#fffaf0 72%)}.dish:nth-child(4) .dish-art{background:radial-gradient(ellipse,#b5c28c,#fbfff5 72%)}.dish:nth-child(5) .dish-art{background:radial-gradient(ellipse,#c99a68,#fffaf3 72%)}.dish:nth-child(6) .dish-art{background:radial-gradient(ellipse,#a9c6b5,#fbfffc 72%)}@media(max-width:480px){.kitchen-topline{padding:10px 11px}.kitchen-caption{gap:5px;padding:9px}.kitchen-caption span{font-size:9px}}
+
+/* Kitchen workflow */
+.workflow{display:grid;grid-template-columns:1fr;gap:13px;margin:14px 0}.work-card{padding:15px;border:1px solid #e8d8c7;border-radius:15px;background:linear-gradient(145deg,#fffdf9,#f8f0e7)}.work-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}.work-head b{font:750 17px Georgia,serif}.work-head small{color:#927761;font-size:10px;font-weight:800;letter-spacing:.08em}.stock-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stock-item{padding:9px 7px;border:1px solid #ebddcf;border-radius:11px;background:#fff;text-align:center}.stock-item .stock-icon{font-size:21px}.stock-item b{display:block;margin-top:2px;font-size:11px}.stock-item small{color:#8c7867;font-size:10px}.stock-item.low{border-color:#dfad78;background:#fff6e9}.cook-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cook-btn{min-width:0;padding:10px 7px;border:1px solid #e5d4c2;border-radius:12px;background:#fff;color:#543a29;text-align:center;cursor:pointer;transition:.15s}.cook-btn:hover{transform:translateY(-2px);border-color:#c18d61;box-shadow:0 5px 12px #59372312}.cook-btn:disabled{opacity:.42;cursor:not-allowed;transform:none}.cook-btn .cook-icon{display:block;font-size:24px}.cook-btn b{display:block;margin-top:3px;font-size:11px}.cook-btn small{display:block;margin-top:2px;color:#987d68;font-size:9px}.cook-log{min-height:20px;margin:10px 0 0;color:#58784f;font-size:11px;font-weight:750}.pack-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pack-choice{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #e8d9ca;border-radius:11px;background:#fff;font-size:11px;font-weight:750;cursor:pointer}.pack-choice input{accent-color:#795039;width:16px;height:16px}.pack-choice:has(input:checked){border-color:#78916c;background:#f1f5ec}.pack-note{margin:9px 0 0;color:#917c6a;font-size:10px}.cook-station{position:relative;overflow:hidden;margin:10px 0 12px;padding:11px;border-radius:13px;background:linear-gradient(135deg,#4a3428,#241b17);color:#f8e8d7}.cook-station:after{content:"";position:absolute;right:-30px;top:-55px;width:170px;height:130px;border-radius:50%;background:#e98a3a25;filter:blur(20px)}.cook-station b,.cook-station span{position:relative;z-index:1}.cook-station b{font:700 13px Georgia,serif}.cook-station span{display:block;margin-top:3px;color:#d8bda2;font-size:10px}.dish-art svg{max-width:100%}.dish.out-of-stock{opacity:.48;filter:grayscale(.7)}.dish-stock{display:block;margin-top:4px;color:#8b7969;font-size:9px;font-weight:750}.dish:disabled{opacity:.5}
+@media(max-width:480px){.stock-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pack-options{grid-template-columns:1fr}}
+
+
+/* Illustrated Saigon rice shop + tactile kitchen gameplay */
+.kitchen-art-real{max-height:none;aspect-ratio:1000/420;background:#443126}
+.kitchen-scene{background:#34251d}
+.kitchen-caption{gap:7px}
+.recipe-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 10px;scrollbar-width:thin}
+.recipe-tab{flex:0 0 auto;padding:8px 11px;border:1px solid #e6d5c2;border-radius:999px;background:#fffaf4;color:#674a36;font-size:11px;font-weight:800;cursor:pointer}
+.recipe-tab.active{border-color:#8b6848;background:#75462f;color:#fff8ee}
+.recipe-tab:disabled{opacity:.38;cursor:not-allowed}
+.interactive-kitchen{overflow:hidden;border:1px solid #604431;border-radius:15px;background:linear-gradient(145deg,#493326,#241b17);color:#f8e8d7}
+.bench-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #ffffff20}
+.bench-heading b{display:block;font:750 16px Georgia,serif}.bench-heading small{display:block;margin-top:3px;color:#d6bda4;font-size:10px}
+.bench-tool{padding:6px 9px;border:1px solid #ffffff35;border-radius:20px;color:#f4c17c;font-size:10px;font-weight:800}
+.bench-layout{display:grid;grid-template-columns:minmax(105px,.72fr) minmax(0,1.5fr);gap:10px;padding:12px}
+.ingredient-zone,.cook-zone{min-width:0;display:flex;flex-direction:column;gap:8px}
+.zone-label{color:#d7b99b;font-size:9px;font-weight:900;letter-spacing:.14em}
+.ingredient-token{display:flex;min-height:112px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;border:1px dashed #c79a6c;border-radius:13px;background:linear-gradient(145deg,#f7e9d6,#d9b991);color:#513723;text-align:center;cursor:grab;touch-action:none;user-select:none;box-shadow:0 5px 14px #100b082b}
+.ingredient-token:active{cursor:grabbing;transform:scale(.97)}.ingredient-token.dragging{opacity:.55;transform:scale(.94)}
+.ingredient-symbol{font-size:30px;line-height:1.1}.ingredient-token b{font-size:11px}.ingredient-token small{font-size:9px;color:#8b6748}
+.ingredient-hint{margin:0;color:#d7bda4;font-size:9px;line-height:1.45}
+.dropzone{display:flex;min-height:112px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px;border:2px dashed #9a7655;border-radius:13px;background:radial-gradient(ellipse at 50% 85%,#d07b3d38,transparent 62%),#201916;text-align:center;transition:.18s}
+.dropzone.over,.dropzone.loaded{border-color:#f1bd79;background:radial-gradient(ellipse at 50% 85%,#e58c3e65,transparent 65%),#241a15}
+.cook-vessel{display:flex;align-items:center;justify-content:center;gap:8px;min-width:120px;padding:10px 13px;border:1px solid #ffffff27;border-radius:12px;background:linear-gradient(145deg,#c4c0b8,#66615a);color:#30251d;box-shadow:inset 0 2px 3px #fff8}
+.cook-vessel span{font-size:29px}.cook-vessel b{font-size:11px}.dropzone>small{color:#e8c59f;font-size:10px}
+.motion-zone{display:flex;min-height:145px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px;border:1px solid #a86f42;border-radius:13px;background:radial-gradient(ellipse at 50% 75%,#e18c3d38,transparent 60%),#302019;text-align:center;touch-action:none;user-select:none;cursor:crosshair}
+.motion-zone[hidden]{display:none}.motion-zone.active{border-color:#ffd18b;box-shadow:inset 0 0 25px #e98b3c22}
+.tool-illustration{font-size:28px;filter:drop-shadow(0 3px 3px #0008)}.motion-zone b{font-size:11px}.motion-zone small{color:#e5c5a5;font-size:10px}.motion-meter{width:85%;height:7px;overflow:hidden;border-radius:20px;background:#ffffff24}.motion-meter i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#d77d3b,#ffd18b);transition:width .2s}
+#motion-count{color:#f4c17c;font-size:10px;font-weight:850}
+.cook-log{min-height:30px;margin:10px 2px 0;color:#f1d3ae;font-size:11px;line-height:1.45}
+.stock-item small{display:block}.stock-item .raw-stock{color:#9b6840;font-weight:800}
+@keyframes foodSteam{0%{transform:translateY(5px);opacity:.15}50%{opacity:.9}100%{transform:translateY(-7px);opacity:.2}}
+.dropzone.loaded .cook-vessel{animation:foodSteam 1.2s infinite alternate}
+@media(max-width:480px){.bench-layout{grid-template-columns:1fr}.ingredient-zone{display:grid;grid-template-columns:1fr 1.3fr;align-items:center}.ingredient-zone .zone-label,.ingredient-hint{grid-column:1/-1}.ingredient-token{min-height:86px}.dropzone{min-height:100px}.motion-zone{min-height:138px}.kitchen-art-real{min-height:190px;object-fit:cover}}
+
+
+#saigon-360{margin:18px 0 20px;border:1px solid #5b3c2a;border-radius:18px;overflow:hidden;background:#171411;color:#fff7eb;box-shadow:0 18px 40px #35201428}
+.fp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;background:linear-gradient(100deg,#35231a,#68432b)}
+.fp-head strong{display:block;font:750 17px Georgia,serif}.fp-head small{display:block;margin-top:4px;color:#e5c7a5;font-size:10px}
+.fp-live{color:#f4c17c;font-size:10px;font-weight:900;letter-spacing:.1em}.fp-view{position:relative;background:#171411;overflow:hidden;touch-action:pan-y}
+#saigon-panorama{display:block;width:100%;aspect-ratio:16/7;min-height:230px;max-height:520px;cursor:grab;touch-action:pan-y}
+#saigon-panorama.dragging{cursor:grabbing}.fp-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#120d0a55,transparent 15%,transparent 85%,#120d0a55),linear-gradient(0deg,#100b09b8,transparent 35%)}
+.fp-hud{position:absolute;left:14px;right:14px;top:13px;display:flex;justify-content:space-between;pointer-events:none}
+.fp-chip,.fp-compass{padding:7px 10px;border:1px solid #ffffff40;border-radius:20px;background:#211710b8;color:#fff1dc;font-size:10px;font-weight:800;backdrop-filter:blur(8px)}
+.fp-compass{position:absolute;right:15px;top:56px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#ffe2b4}
+.fp-bottom{position:absolute;left:14px;right:14px;bottom:13px;display:flex;align-items:end;justify-content:space-between;gap:12px;pointer-events:none}
+.fp-caption{max-width:75%;padding:9px 12px;border:1px solid #ffffff30;border-radius:12px;background:#211710d9}.fp-caption b,.fp-caption span{display:block}.fp-caption b{font-size:12px}.fp-caption span{margin-top:3px;color:#e9d0b2;font-size:10px}
+.fp-turn{display:flex;gap:6px;pointer-events:auto}.fp-turn button{width:38px;height:38px;border:1px solid #ffffff55;border-radius:50%;background:#211710d9;color:#fff0d9;font-size:18px;cursor:pointer}
+.fp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;padding:11px 14px;background:#211812}
+.fp-foot p{margin:0;color:#d8c1a8;font-size:10px}.fp-foot b{color:#f5c17d}.fp-stations{display:flex;flex-wrap:wrap;gap:6px}
+.fp-stations button{padding:7px 10px;border:1px solid #ffffff30;border-radius:20px;background:#38271d;color:#f5e4d1;font-size:10px;font-weight:800;cursor:pointer}
+.fp-stations button.active,.fp-stations button:hover{border-color:#f1bd79;background:#785035;color:white}.fp-note{padding:0 14px 12px;background:#211812;color:#c9ad91;font-size:9px}
+@media(max-width:600px){.fp-head{padding:11px 12px}.fp-head strong{font-size:14px}#saigon-panorama{aspect-ratio:4/3;min-height:260px}.fp-bottom{left:9px;right:9px;bottom:9px}.fp-caption{max-width:72%}.fp-foot{padding:10px}.fp-stations button{font-size:9px;padding:7px 8px}}
+
+
+/* Premium plated-food illustrations */
+.dish{overflow:hidden;min-height:148px;padding:9px 8px 10px;border-radius:15px;background:linear-gradient(160deg,#fffefa,#f8f0e6);box-shadow:0 5px 13px #4c2d1a0a}.dish-art{height:91px;margin:-1px -1px 8px;border-radius:12px;background:radial-gradient(ellipse at 50% 80%,#d6c5ad 0%,#f6eee3 48%,#fffdf8 76%);box-shadow:inset 0 1px 0 #fff}.dish-art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 3px #51321d22)}.dish-name{font-size:12px;letter-spacing:.01em}.dish-price{font-weight:750}.dish-stock{font-size:9px}.dish.on{background:linear-gradient(155deg,#f5f8ef,#eaf1e2);box-shadow:0 0 0 2px #76946b inset,0 7px 16px #526b4320}.plate-box{grid-template-columns:154px 1fr;padding:14px;border-style:solid;background:linear-gradient(140deg,#fffdf9,#f5ebdf);box-shadow:0 8px 22px #5a3b2210}.plate-art{width:154px;height:112px;border-radius:13px;background:radial-gradient(ellipse at 50% 70%,#e7d7c2,#fbf7ef 72%)}.plate-art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 4px #5a3c2520)}.plate-copy p{font-size:11px;line-height:1.55}.plate-copy b{font-size:15px}@media(max-width:480px){.dish{min-height:143px}.dish-art{height:88px}.plate-box{grid-template-columns:116px 1fr}.plate-art{width:116px;height:96px}}
+
+.restock-btn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;padding:11px 14px;border:1px solid #d8c2a9;border-radius:12px;background:linear-gradient(135deg,#f4e3cc,#ead1b2);color:#5b3925;font:750 12px/1.3 inherit;cursor:pointer;transition:transform .18s,filter .18s}.restock-btn:not(:disabled):active{transform:scale(.985)}.restock-btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}.restock-hint{display:block;margin:7px 2px 0;color:#8b7868;font-size:10px;line-height:1.45}
+.motion-action,.ingredient-touch-hint{display:none}
+@media (max-width:760px){
+  :root{--muted:#6f5b4e}
+  .game-grid{grid-template-columns:minmax(0,1fr)}
+  .panel,.panel-inner,.work-card{min-width:0}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-art{min-width:0;pointer-events:none}
+  .hero-copy p{max-width:38ch}
+  .toplinks,.pack-note,.restock-hint,.stock-item small,.dish-price,.dish-stock,.step,.work-head small,.bill p,.pay-banner small,.order-box small,.footer{color:#6f5949}
+  .ingredient-token small{color:#604229}
+  .recipe-tab,.pack-choice,.cash,.btn{min-height:44px}
+  .recipe-tabs{overscroll-behavior-inline:contain}
+  .cook-vessel{min-width:0}
+}
+@media (max-width:480px){
+  .site{padding-inline:10px}
+  .topbar{gap:8px}
+  .brand{gap:7px;font-size:13px}
+  .brand-mark{flex:0 0 31px;width:31px;height:31px}
+  .toplinks span:first-child{display:none}
+  .hero{min-height:0}
+  .hero-copy{padding:25px 17px}
+  .hero-copy p{max-width:26ch}
+  .hero-art{right:-58px;bottom:0;width:74%;height:100%;opacity:.28}
+  .panel-inner,.work-card{padding:11px}
+  .work-head,.bench-heading,.kitchen-topline{flex-wrap:wrap}
+  .ingredient-zone{display:flex}
+  .stock-item{overflow-wrap:anywhere}
+  .order-box{gap:8px;padding:10px}
+  .customer-avatar{flex-basis:43px;width:43px;height:43px;font-size:24px}
+}
+@media (max-width:600px),(pointer:coarse){
+  .ingredient-drag-hint{display:none}
+  .ingredient-touch-hint{display:inline}
+  .motion-action{display:inline-flex;min-height:44px;margin-top:3px;touch-action:manipulation}
+}
+/* Polished 3D food and kitchen props */
+.food-thumbnail{display:block;max-width:100%;object-fit:contain;filter:drop-shadow(0 5px 5px #38231630)}
+.dish-art .food-thumbnail{width:100%;height:100%;padding:2px}
+.stock-photo{display:grid;height:86px;place-items:center;margin:-2px -2px 6px;border-radius:9px;background:radial-gradient(ellipse at 50% 62%,#ddc6a9,#f7efe5 70%,#fffdfa);overflow:hidden}
+.stock-photo .food-thumbnail{width:100%;height:100%;padding:3px}
+.recipe-tab{display:inline-flex;align-items:center;gap:7px;padding:5px 10px 5px 5px}
+.recipe-tab .food-thumbnail{width:48px;height:42px;border-radius:50%;background:radial-gradient(ellipse,#e8d7c1,#fffaf4 72%)}
+.recipe-tab.active .food-thumbnail{background:radial-gradient(ellipse,#f4d5a5,#d7a674 75%)}
+.ingredient-token{position:relative;background:radial-gradient(ellipse at 50% 38%,#fffdf9 0%,#f2dfc8 58%,#d0ad87 100%);border-style:solid;border-color:#fff1df;box-shadow:inset 0 1px 0 #fff,0 8px 18px #120b0738}
+.ingredient-symbol{width:min(100%,130px);height:76px;object-fit:contain;filter:drop-shadow(0 7px 5px #36231544)}
+.dropzone{background:radial-gradient(ellipse at 50% 78%,#ed994c50,transparent 58%),linear-gradient(145deg,#27211b,#15120f);box-shadow:inset 0 12px 24px #0005,inset 0 1px 0 #ffffff17}
+.cook-vessel{min-width:0;gap:4px;padding:5px 11px 7px;border:1px solid #ffffff50;border-radius:15px;background:linear-gradient(160deg,#f3f0e9,#8b8983 42%,#c9c6bd 66%,#64625d);box-shadow:inset 0 2px 4px #fff,0 7px 14px #0007}
+.cook-vessel img{width:76px;height:62px;object-fit:contain;filter:drop-shadow(0 5px 4px #0005)}
+.cook-vessel b{color:#2e261f;text-shadow:0 1px #fff9}
+.tool-illustration{width:86px;height:68px;object-fit:contain;filter:drop-shadow(0 5px 5px #0008)}
+.plate-art{overflow:hidden;box-shadow:inset 0 1px 0 #fff,0 5px 13px #55382020}
+#plate-visual{display:block;width:100%;height:100%;filter:drop-shadow(0 7px 7px #543a2426)}
+.dish-art .food-thumbnail,.stock-photo .food-thumbnail,.ingredient-symbol,.cook-vessel img,.tool-illustration{transition:transform .22s ease,filter .22s ease}
+.dish:hover .food-thumbnail,.stock-item:hover .food-thumbnail{transform:translateY(-2px) scale(1.04);filter:drop-shadow(0 8px 7px #38231640)}
+@media(prefers-reduced-motion:reduce){.dish-art .food-thumbnail,.stock-photo .food-thumbnail,.ingredient-symbol,.cook-vessel img,.tool-illustration{transition:none}}
+</style>
+</head>
+<body>
+<div class="site">
+<header class="topbar">
+  <div class="brand"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 17c0-6 4.5-10 10-10s10 4 10 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M4 18h24c-1 6-5 9-12 9S5 24 4 18Z" fill="#F4C17C"/><path d="M11 13c2-2 7-2 10 0" stroke="#F4C17C" stroke-width="2" stroke-linecap="round"/></svg></span> TIỆM CƠM TẤM</div>
+  <div class="toplinks"><span>THỰC ĐƠN</span><span>GÓC BẾP SÀI GÒN</span><span>✦ MINI GAME</span></div>
+</header>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow"><i></i> HƯƠNG VỊ SÀI GÒN</span>
+    <h1>Một dĩa cơm,<br>trọn vị thân quen.</h1>
+    <p>Vào bếp, chuẩn bị món khách gọi và phục vụ những dĩa cơm tấm nóng hổi. Tiệm nhỏ hôm nay nhờ bạn trông nom nhé!</p>
+    <a class="hero-cta" href="#kitchen">VÀO BẾP NGAY　↓</a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+  <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice">
+    <circle cx="455" cy="73" r="42" fill="#F1BD79" opacity=".9"/>
+    <path d="M310 340V126h248v214" fill="#E9B77E"/>
+    <path d="M285 139 433 45l149 94v25H285Z" fill="#40271D"/>
+    <path d="m311 135 122-76 121 76" fill="none" stroke="#F4D3A9" stroke-width="7" stroke-linecap="round"/>
+    <rect x="333" y="158" width="202" height="182" rx="8" fill="#F8E8D4"/>
+    <rect x="353" y="178" width="160" height="112" rx="5" fill="#6C422D"/>
+    <rect x="363" y="188" width="140" height="92" rx="3" fill="#F4C17C"/>
+    <path d="M363 210h140" stroke="#6C422D" stroke-width="5"/>
+    <text x="433" y="205" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="15" fill="#593722">CƠM TẤM</text>
+    <text x="433" y="240" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="21" fill="#593722">SÀI GÒN</text>
+    <path d="M384 258h98" stroke="#8B5738" stroke-width="3" stroke-linecap="round"/>
+    <rect x="381" y="305" width="105" height="35" rx="5" fill="#805038"/>
+    <path d="M0 319c82-38 155-34 235 0v21H0Z" fill="#4A2D20" opacity=".45"/>
+    <ellipse cx="195" cy="277" rx="124" ry="38" fill="#3B241B" opacity=".35"/>
+    <ellipse cx="196" cy="249" rx="125" ry="48" fill="#F9E9D2"/>
+    <ellipse cx="196" cy="242" rx="111" ry="37" fill="#FFF9EE"/>
+    <path d="M107 237c18-27 46-31 67-17 14-20 47-19 59 2 25-10 47 4 51 20-38 19-139 27-177-5Z" fill="#F0E4C9"/>
+    <path d="M128 226c13-15 35-16 48-4 11-14 30-13 40-1 14-7 28 1 31 13-33 14-88 16-119-8Z" fill="#FFFDF5"/>
+    <path d="M112 248c11-23 32-28 50-18 14-17 37-17 50-2 19-7 39 4 42 22-38 17-104 18-142-2Z" fill="#A74E2F"/>
+    <path d="M119 242c20-14 38-9 50-2m12-10c12-7 26-4 35 4m-1 17c15-7 28-4 39 2" stroke="#E5A16A" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="247" cy="218" rx="29" ry="23" fill="#FFFDF4"/>
+    <ellipse cx="247" cy="218" rx="12" ry="11" fill="#F2B642"/>
+    <path d="M221 219c5-23 31-32 48-12" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    <path d="M83 273c-13-8-19-18-16-27 14 0 24 8 29 21m-6 9c-6-15-4-27 7-34 11 10 13 22 5 36" fill="#6F8D57"/>
+    <path d="M70 260c-10-8-12-17-7-26 12 3 18 11 19 23" fill="#9EB17A"/>
+    <path d="M294 270c16-12 33-12 47 0-7 16-21 22-39 16" fill="#6D8B58"/>
+    <path d="M0 329h600v11H0Z" fill="#2D1C16" opacity=".3"/>
+    <path d="M44 105c-12-15-9-29 5-38 18 8 22 23 12 39m-13 0c-5-18 1-31 16-37 12 14 11 28-3 41" fill="#7B9A62"/>
+  </svg></div>
+</section>
+<div class="stats">
+  <div class="stat"><span class="stat-icon">💰</span><div><small>DOANH THU</small><b id="money">0đ</b></div></div>
+  <div class="stat"><span class="stat-icon">🧑‍🍳</span><div><small>ĐÃ PHỤC VỤ</small><b id="served">0 khách</b></div></div>
+  <div class="stat"><span class="stat-icon">⭐</span><div><small>ĐÁNH GIÁ TIỆM</small><b id="rating">5.0/5</b></div></div>
+</div>
+<div class="section-head" id="kitchen"><div><h2>Ca làm hôm nay</h2><p>Chuẩn bị đúng món, nhận thanh toán và đón vị khách tiếp theo.</p></div><span class="open-tag">● TIỆM ĐANG MỞ</span></div>
+<div class="game-grid">
+<section class="panel"><div class="panel-inner">
+  <div class="panel-title"><h3>Đơn gọi món</h3><span class="step">BẾP SỐ 01</span></div>
+  <div class="order-box"><div class="customer-avatar" id="avatar">👩🏻</div><div><small>KHÁCH ĐANG CHỜ</small><strong id="customer">Cô Mai</strong><p id="request">Đang lấy đơn...</p></div></div>
+  
+<section id="saigon-360" aria-label="Môi trường game 3D tiệm cơm tấm Sài Gòn">
+<div class="fp-head"><div><strong>Tiệm cơm tấm Sài Gòn</strong><small>Không gian 3D · góc nhìn người đứng quầy</small></div><span class="fp-live">● ĐANG MỞ CỬA</span></div>
+<div class="fp-view3d" id="saigon-3d-viewport">
+<div class="fp-loading" id="fp-loading"><span class="fp-loader"></span><b>Đang dựng không gian tiệm…</b><small>Chuẩn bị ánh sáng, quầy kính và các nhân vật</small></div>
+<div class="fp-hud3d"><span class="fp-chip">◉ FIRST-PERSON 3D</span><span class="fp-chip" id="fp-angle">HƯỚNG NHÌN 000°</span></div>
+<div class="fp-compass3d" id="fp-compass">N</div>
+<div class="fp-location3d"><b id="fp-location">Trước quầy cơm tấm</b><span id="fp-description">Kéo để nhìn quanh · chạm vào bếp, nồi cơm hoặc khay thức ăn để thao tác.</span></div>
+<div class="fp-controls3d"><div class="fp-move-pad" aria-label="Di chuyển"><button data-move="forward" aria-label="Tiến">▲</button><div><button data-move="left" aria-label="Sang trái">◀</button><button data-move="back" aria-label="Lùi">▼</button><button data-move="right" aria-label="Sang phải">▶</button></div></div><button class="fp-reset" id="fp-reset" type="button">↺ Về vị trí đầu</button></div>
+</div>
+<div class="fp-foot"><p><b>ĐIỀU KHIỂN:</b> kéo để xoay 360° · WASD / phím mũi tên để đi lại · chạm trực tiếp vào trạm bếp</p><div class="fp-stations"><button data-station="pork">🔥 Vỉ nướng</button><button data-station="rice">🍚 Nồi cơm</button><button data-station="egg">🍳 Chảo trứng</button><button data-station="cha">🍮 Chả trứng</button><button data-station="bi">🥢 Quầy topping</button><button data-station="cuke">🥒 Rau củ</button><button data-station="fish">🥣 Nước mắm</button></div></div>
+<div class="fp-note">Cảnh 3D dựng riêng bằng WebGL: vật liệu PBR, kính trong, ánh sáng ấm, bóng đổ, nhân vật 3D và hiệu ứng bếp đang hoạt động.</div>
+</section>
+
+<div class="kitchen-scene"><div class="kitchen-topline"><b>Góc bếp cơm tấm Sài Gòn</b><span>● QUẦY NÓNG · CHẾ BIẾN TẠI CHỖ</span></div><svg class="kitchen-art kitchen-art-real" viewBox="0 0 1000 420" role="img" aria-label="Minh họa quầy cơm tấm với bếp than nướng sườn, nồi cơm, xửng hấp và khay topping inox" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="kWall" x2="0" y2="1"><stop stop-color="#745744"/><stop offset="1" stop-color="#30231d"/></linearGradient><linearGradient id="kSteel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".2" stop-color="#b8b8b2"/><stop offset=".48" stop-color="#f2eee7"/><stop offset=".72" stop-color="#8c8982"/><stop offset="1" stop-color="#d9d4cb"/></linearGradient><linearGradient id="kIron" x2="0" y2="1"><stop stop-color="#55514a"/><stop offset=".5" stop-color="#171615"/><stop offset="1" stop-color="#6b5544"/></linearGradient><linearGradient id="kMeat" x2="0" y2="1"><stop stop-color="#f6c18a"/><stop offset=".3" stop-color="#b65c35"/><stop offset=".72" stop-color="#71351f"/><stop offset="1" stop-color="#3b2118"/></linearGradient><linearGradient id="kRice" x2="0" y2="1"><stop stop-color="#fffef5"/><stop offset="1" stop-color="#ded0b6"/></linearGradient><radialGradient id="kFire"><stop stop-color="#fff2b5"/><stop offset=".38" stop-color="#f69a42"/><stop offset=".78" stop-color="#a93d1d" stop-opacity=".8"/><stop offset="1" stop-color="#4a1e12" stop-opacity="0"/></radialGradient><filter id="kShadow"><feGaussianBlur stdDeviation="9"/></filter><filter id="kSoft"><feGaussianBlur stdDeviation="3"/></filter></defs><rect width="1000" height="420" fill="url(#kWall)"/><path d="M0 0H1000V48H0Z" fill="#241b17" opacity=".35"/><g opacity=".22" stroke="#e5c5a0" stroke-width="2"><path d="M0 95H1000M0 155H1000M0 215H1000M0 275H1000"/><path d="M100 48V275M200 48V275M300 48V275M400 48V275M500 48V275M600 48V275M700 48V275M800 48V275M900 48V275"/></g><rect x="32" y="28" width="240" height="112" rx="9" fill="#241a15" stroke="#c29a70" stroke-width="4"/><rect x="43" y="39" width="218" height="90" rx="5" fill="#4a2c1d"/><text x="152" y="76" text-anchor="middle" fill="#f6d7aa" font-family="Georgia" font-size="23" font-weight="bold" letter-spacing="2">CƠM TẤM</text><text x="152" y="104" text-anchor="middle" fill="#e9b979" font-family="Arial" font-size="13" letter-spacing="4">SÀI GÒN</text><path d="M65 119H239" stroke="#d5a56f" stroke-width="2"/><g transform="translate(330 46)"><rect width="160" height="102" rx="8" fill="#3b2b22" stroke="#a27b59" stroke-width="3"/><circle cx="80" cy="50" r="34" fill="#201a17" stroke="#c4b6a3" stroke-width="4"/><circle cx="80" cy="50" r="7" fill="#b6a38b"/><path d="M80 17q22 22 0 31-22-9 0-31m33 33q-22 22-31 0 9-22 31 0m-33 33q-22-22 0-31 22 9 0 31m-33-33q22-22 31 0-9 22-31 0" fill="#8e8b83" opacity=".7"/></g><g transform="translate(555 32)"><rect width="390" height="122" rx="8" fill="#30231c" stroke="#9e7757" stroke-width="3"/><text x="195" y="25" text-anchor="middle" fill="#e8c49d" font-family="Arial" font-size="12" letter-spacing="3">KHAY TOPPING · QUẦY INOX</text><g transform="translate(18 40)"><rect width="105" height="68" rx="5" fill="url(#kSteel)"/><rect x="6" y="6" width="93" height="51" rx="4" fill="#f4eee0"/><path d="M12 30q15-22 29 0 15-24 31 0 12-14 20 0" fill="none" stroke="#d7b77f" stroke-width="8"/><text x="52" y="83" text-anchor="middle" fill="#f3d9b8" font-size="10">ĐỒ CHUA</text></g><g transform="translate(142 40)"><rect width="105" height="68" rx="5" fill="url(#kSteel)"/><rect x="6" y="6" width="93" height="51" rx="4" fill="#e8d6b8"/><path d="M14 17q18-12 32 2t37 0M14 34q18-12 32 2t37 0" fill="none" stroke="#b47a4b" stroke-width="7"/><text x="52" y="83" text-anchor="middle" fill="#f3d9b8" font-size="10">BÌ THÍNH</text></g><g transform="translate(266 40)"><rect width="105" height="68" rx="5" fill="url(#kSteel)"/><rect x="6" y="6" width="93" height="51" rx="4" fill="#d9e0c8"/><path d="M14 15h78M14 30h78M14 45h78" stroke="#6f8b53" stroke-width="9"/><text x="52" y="83" text-anchor="middle" fill="#f3d9b8" font-size="10">RAU ĂN KÈM</text></g></g><rect x="0" y="280" width="1000" height="18" fill="#211916"/><rect x="0" y="298" width="1000" height="82" fill="url(#kSteel)"/><path d="M0 310H1000" stroke="#fff" stroke-width="4" opacity=".7"/><path d="M0 380H1000V420H0Z" fill="#30231c"/><g transform="translate(40 170)"><ellipse cx="115" cy="107" rx="119" ry="22" fill="#100d0b" opacity=".35" filter="url(#kShadow)"/><rect x="8" y="25" width="214" height="93" rx="12" fill="url(#kIron)" stroke="#a28b76" stroke-width="4"/><rect x="22" y="37" width="186" height="67" rx="8" fill="#171513"/><ellipse cx="115" cy="91" rx="87" ry="25" fill="url(#kFire)" filter="url(#kSoft)"/><g fill="#f4a04d"><path d="M48 91q-14-30 7-48 6 25 21 34 3-32 24-45 12 26 9 47 22-20 30-31 16 29-1 49Z"/><path d="M137 94q-12-23 5-39 7 19 17 26 1-23 17-33 12 20 6 43Z"/></g><g stroke="#8b8176" stroke-width="7"><path d="M30 58v55m22-55v55m22-55v55m22-55v55m22-55v55m22-55v55m22-55v55m22-55v55"/></g><path d="M48 68q10-27 42-18 20-21 47-3 27-8 40 20-45 26-129 1Z" fill="url(#kMeat)" stroke="#49261a" stroke-width="3"/><path d="M61 64q18-15 34-7m18-14q20-8 31 7m-66 30q20-8 42-2m18-6q12-6 22-1" fill="none" stroke="#f6cb96" stroke-width="5" stroke-linecap="round"/><path d="M65 52q17-8 28-2m50 9q13-5 20 2" fill="none" stroke="#3c2118" stroke-width="4" stroke-linecap="round"/><rect x="20" y="120" width="190" height="15" rx="4" fill="#4b4038"/><path d="M42 135v25m144-25v25" stroke="#3a3029" stroke-width="9"/></g><g transform="translate(310 178)"><ellipse cx="90" cy="113" rx="90" ry="17" fill="#211813" opacity=".25"/><path d="M22 28h136l-11 87q-57 20-114 0Z" fill="url(#kSteel)" stroke="#77736d" stroke-width="4"/><ellipse cx="90" cy="28" rx="68" ry="18" fill="#f4f1e9" stroke="#77736d" stroke-width="4"/><ellipse cx="90" cy="26" rx="54" ry="12" fill="url(#kRice)"/><g fill="#fffef5"><ellipse cx="60" cy="25" rx="15" ry="5"/><ellipse cx="91" cy="19" rx="18" ry="5"/><ellipse cx="119" cy="27" rx="15" ry="5"/></g><path d="M70 12q-12-22 0-37m22 37q-10-24 3-39m17 39q-6-18 5-30" fill="none" stroke="#fff4df" stroke-width="5" stroke-linecap="round" opacity=".75"/><path d="M9 51h-18m176 0h18" stroke="#77736d" stroke-width="9" stroke-linecap="round"/><text x="90" y="143" text-anchor="middle" fill="#f5e2ca" font-size="11" letter-spacing="2">NỒI CƠM</text></g><g transform="translate(520 185)"><ellipse cx="90" cy="104" rx="85" ry="15" fill="#211813" opacity=".25"/><path d="M28 38h124v67q-62 22-124 0Z" fill="url(#kSteel)" stroke="#77736d" stroke-width="4"/><ellipse cx="90" cy="38" rx="62" ry="18" fill="#e9e3d8" stroke="#77736d" stroke-width="4"/><ellipse cx="90" cy="34" rx="48" ry="12" fill="#d9b18a"/><path d="M31 27h118" stroke="#fff" stroke-width="4" opacity=".7"/><path d="M68 18q-10-18 0-31m23 31q-8-20 4-34m18 34q-5-16 6-28" fill="none" stroke="#fff4e5" stroke-width="4" stroke-linecap="round"/><path d="M22 24q-18-17-30-4m166 4q18-17 30-4" fill="none" stroke="#77736d" stroke-width="8" stroke-linecap="round"/><text x="90" y="135" text-anchor="middle" fill="#f5e2ca" font-size="11" letter-spacing="2">XỬNG HẤP CHẢ</text></g><g transform="translate(760 194)"><path d="M10 20h184l-14 92H24Z" fill="#d5d1c8" stroke="#77736d" stroke-width="4"/><path d="M20 30h164l-10 68H30Z" fill="#f7f1e5"/><g transform="translate(35 38)"><ellipse cx="27" cy="20" rx="24" ry="17" fill="#e8d9bb"/><path d="M5 17q22-22 44 0v13q-22 15-44 0Z" fill="#a65a36"/><path d="M10 20q17-10 34 0" stroke="#f2c08a" stroke-width="3" fill="none"/></g><g transform="translate(94 38)"><ellipse cx="27" cy="20" rx="24" ry="17" fill="#e8d9bb"/><path d="M5 17q22-22 44 0v13q-22 15-44 0Z" fill="#d4b17b"/><path d="M12 18q15-8 30 0" stroke="#8b6847" stroke-width="3" fill="none"/></g><text x="101" y="130" text-anchor="middle" fill="#f5e2ca" font-size="11" letter-spacing="2">BÀN LÊN MÓN</text></g><g opacity=".6" fill="#f8dfbf"><circle cx="288" cy="167" r="3"/><circle cx="296" cy="151" r="2"/><circle cx="504" cy="160" r="3"/><circle cx="510" cy="143" r="2"/></g></svg><div class="kitchen-caption"><span>🔥 Vỉ than nướng sườn cốt lết</span><span>🍚 Nồi cơm tấm</span><span>♨️ Xửng hấp chả trứng</span><span>🥒 Khay topping inox</span><span>🍽️ Bàn lên món</span></div></div><div class="workflow">
+<div class="work-card"><div class="work-head"><b>Kho nguyên liệu & món đã làm</b><small id="stock-status">TỒN KHO</small></div><div class="stock-grid" id="stock"></div><button class="restock-btn" id="restock" type="button" disabled>📦 Nhập hàng · bổ sung nguyên liệu</button><small class="restock-hint">Khi nguyên liệu còn 1 mẻ hoặc đã hết, nhà cung cấp có thể giao lại đến 5 mẻ.</small></div>
+<div class="work-card prep-card"><div class="work-head"><b>Trạm thao tác trong bếp</b><small>KÉO · THẢ · VUỐT</small></div><div class="recipe-tabs" id="recipe-tabs"></div><div class="interactive-kitchen" id="kitchen-workbench"><div class="bench-heading"><div><b id="recipe-title">Nấu cơm tấm</b><small id="recipe-subtitle">Chuẩn bị nguyên liệu</small></div><span class="bench-tool" id="recipe-tool">Vá xới</span></div><div class="bench-layout"><div class="ingredient-zone"><span class="zone-label">NGUYÊN LIỆU</span><div class="ingredient-token" id="ingredient-token" role="button" tabindex="0"><img class="ingredient-symbol food-render" id="ingredient-symbol" data-raw-thumbnail="rice" alt="" width="118" height="74"><b id="ingredient-name">Gạo tấm</b><small class="ingredient-drag-hint">Kéo vào nồi / chảo</small><small class="ingredient-touch-hint">Chạm hoặc kéo vào nồi</small></div><p class="ingredient-hint" id="ingredient-hint">Giữ và kéo nguyên liệu vào vùng chế biến.</p></div><div class="cook-zone"><span class="zone-label">DỤNG CỤ BẾP</span><div class="dropzone" id="dropzone"><div class="cook-vessel" id="cook-vessel"><img id="vessel-image" data-equipment-thumbnail="rice" alt="" width="90" height="72"><b id="vessel-label">Nồi cơm</b></div><small id="drop-label">Thả nguyên liệu vào đây</small></div><div class="motion-zone" id="motion-zone" hidden><img class="tool-illustration" id="tool-illustration" data-equipment-thumbnail="rice" alt="" width="88" height="66"><b id="motion-title">Thao tác chế biến</b><small id="motion-instruction">Vuốt ngang để bắt đầu</small><div class="motion-meter"><i id="motion-meter-fill"></i></div><span id="motion-count">0 / 3 lượt</span><button class="btn btn-light motion-action" id="motion-action" type="button">Thao tác một lượt</button></div></div></div><p class="cook-log" id="cooklog">Chọn một món cần làm, kéo nguyên liệu vào đúng dụng cụ rồi vuốt để chế biến.</p></div>
+</div><div class="section-head"><div><h2 style="font-size:19px">Chọn món lên đĩa</h2><p>Chạm vào từng món khách đã gọi.</p></div><span class="step">THỰC ĐƠN</span></div>
+  <div class="menu" id="menu"></div>
+  <div class="plate-box"><div class="plate-art" role="img" aria-label="Đĩa cơm đang được soạn"><canvas id="plate-visual" width="720" height="460"></canvas></div><div class="plate-copy"><b>Dĩa cơm của bạn</b><p id="plate">Chưa có món nào. Hãy chọn món trong thực đơn để bắt đầu.</p></div></div>
+  <div class="work-card" id="packing" style="margin-top:13px"><div class="work-head"><b>Đóng gói mang đi</b><small>GÓI ĐƠN CHO KHÁCH</small></div><div class="pack-options" id="packboxes"><label class="pack-choice"><input type="radio" name="box" value="Hộp xốp trắng" checked> 🥡 Hộp xốp trắng</label><label class="pack-choice"><input type="radio" name="box" value="Hộp giấy kraft"> 📦 Hộp giấy kraft</label><label class="pack-choice"><input type="radio" name="box" value="Hộp nhựa trong"> 🍱 Hộp nhựa trong</label></div><div class="pack-options" style="margin-top:8px" id="packextras"><label class="pack-choice"><input type="checkbox" value="Thìa nhựa" checked> 🥄 Thìa</label><label class="pack-choice"><input type="checkbox" value="Khăn giấy" checked> 🧻 Khăn giấy</label><label class="pack-choice"><input type="checkbox" value="Tăm tre" checked> 🪥 Tăm tre</label><label class="pack-choice"><input type="checkbox" value="Túi ni lông" checked> 🛍️ Túi ni lông</label></div><p class="pack-note">Chọn hộp và đồ dùng cần thiết trước khi giao đơn. Phong cách gói mang đi bình dân, thân thuộc.</p></div>
+  <div class="actions"><button class="btn" id="serve">Hoàn tất món　→</button><button class="btn btn-light" id="clear">Chọn lại</button></div><p class="message" id="msg">Bếp đã sẵn sàng nhận đơn đầu tiên.</p>
+</div></section>
+<aside class="panel pay-panel">
+  <div class="pay-banner"><small>QUẦY THU NGÂN</small><h3>Thanh toán</h3></div>
+  <div class="bill"><p><span>Mã đơn</span><b id="orderid">#CT-001</b></p><p><span>Giá món</span><b id="price">—</b></p><p><span>Khách đưa</span><b id="paid">—</b></p><p class="total"><span>Tiền thối lại</span><b id="change">—</b></p></div>
+  <div class="cash-area"><h4>Khách đưa bạn bao nhiêu?</h4><div class="cashbox" id="cash"></div><p class="cashmsg" id="cashmsg">Hoàn tất món ăn trước khi nhận tiền nhé.</p><button class="btn next" id="next" disabled>Đón khách tiếp theo　→</button></div>
+</aside>
+</div>
+<footer class="footer"><span><b>TIỆM CƠM TẤM SÀI GÒN</b> · Một trò chơi nhỏ do Confession sáng tạo.</span><span>Chúc bạn có một ca làm thật đông khách ✦</span></footer>
+</div>
+<script>
+(function(){
+var D=[
+{id:'rice',name:'Cơm tấm',icon:'🍚',price:10000,stock:3,raw:5,emoji:'🍚',cook:'Nấu cơm',method:'Vo gạo, canh nước và nấu một mẻ cơm mới.'},
+{id:'pork',name:'Sườn nướng',icon:'🍖',price:20000,stock:1,raw:5,cook:'Nướng sườn',method:'Ướp sườn rồi trở đều trên vỉ than.'},
+{id:'egg',name:'Trứng ốp la',icon:'🍳',price:8000,stock:1,raw:5,cook:'Ốp trứng',method:'Làm nóng chảo, đập trứng và chiên vừa tới.'},
+{id:'cha',name:'Chả trứng',icon:'🍮',price:8000,stock:1,raw:5,cook:'Hấp chả trứng',method:'Cho chả vào xửng, hấp chín rồi cắt miếng.'},
+{id:'bi',name:'Bì heo',icon:'🥢',price:7000,stock:1,raw:5,cook:'Trộn bì',method:'Trộn bì với thính, tỏi và chút gia vị.'},
+{id:'cuke',name:'Dưa leo',icon:'🥒',price:3000,stock:2,raw:5,cook:'Sơ chế dưa leo',method:'Rửa sạch, thái lát và xếp vào khay.'},
+{id:'pickle',name:'Đồ chua',icon:'🥕',price:3000,stock:2,raw:5,cook:'Làm đồ chua',method:'Gắp củ cải, cà rốt ngâm chua ngọt ra khay.'},
+{id:'fish',name:'Nước mắm',icon:'🥣',price:2000,stock:3,raw:5,cook:'Pha nước mắm',method:'Pha nước mắm chua ngọt theo vị nhà làm.'},
+{id:'chili',name:'Ớt tươi',icon:'🌶️',price:1000,stock:2,raw:5,cook:'Sơ chế ớt',method:'Rửa và thái lát ớt, để riêng cho khách.'}
+];
+var O=[['rice','pork','fish','cuke','pickle'],['rice','pork','egg','fish','chili','cuke'],['rice','cha','bi','fish','pickle','cuke'],['rice','pork','bi','egg','fish'],['rice','cha','pork','cuke','chili','fish'],['rice','egg','bi','pickle','fish','cuke']];
+var N=[['Cô Mai','👩🏻'],['Chú Tư','👨🏻'],['Bạn An','🧑🏻'],['Anh Minh','👨🏻‍🦱'],['Cô Hạnh','👩🏻‍🦰'],['Cô bán hàng','👩🏻‍🍳']];
+var sel=[],ord=[],earned=0,count=0,ready=false,paid=0,orderNo=1,packDone=false;
+var activeCook='rice',loadedIngredient=false,motionCount=0,draggingToken=null,gestureStart=null,cookingLock=false;
+var recipes={rice:{raw:'Gạo tấm + nước',symbol:'🌾',tool:'Nồi cơm',vessel:'Nồi cơm',toolIcon:'🥄',action:'Xới và đảo cơm',instruction:'Vuốt ngang qua nồi để xới cơm 3 lượt',motions:3},pork:{raw:'Sườn đã ướp',symbol:'🥩',tool:'Vỉ than',vessel:'Vỉ nướng',toolIcon:'🥢',action:'Trở mặt sườn',instruction:'Vuốt ngang để trở miếng sườn 3 lượt',motions:3},egg:{raw:'Trứng gà',symbol:'🥚',tool:'Chảo gang',vessel:'Chảo ốp la',toolIcon:'🍳',action:'Lật trứng',instruction:'Vuốt ngang để lật trứng 1 lượt',motions:1},cha:{raw:'Khay chả trứng',symbol:'🍮',tool:'Xửng hấp',vessel:'Xửng hấp',toolIcon:'♨️',action:'Canh xửng hấp',instruction:'Vuốt nhẹ để kiểm tra xửng 2 lượt',motions:2},bi:{raw:'Bì heo + thính',symbol:'🥢',tool:'Thau trộn',vessel:'Thau trộn bì',toolIcon:'🥄',action:'Trộn bì thính',instruction:'Vuốt qua lại để trộn đều 3 lượt',motions:3},cuke:{raw:'Dưa leo tươi',symbol:'🥒',tool:'Khay sơ chế',vessel:'Khay rau',toolIcon:'🧺',action:'Sơ chế dưa leo',instruction:'Vuốt ngang để xếp lát dưa 2 lượt',motions:2},pickle:{raw:'Đồ chua ngâm',symbol:'🥕',tool:'Khay topping',vessel:'Khay đồ chua',toolIcon:'🥢',action:'Gắp đồ chua',instruction:'Vuốt để gắp đồ chua vào khay 1 lượt',motions:1},fish:{raw:'Nước mắm + gia vị',symbol:'🧂',tool:'Chén pha',vessel:'Chén nước mắm',toolIcon:'🥄',action:'Khuấy nước mắm',instruction:'Vuốt qua lại để khuấy đều 3 lượt',motions:3},chili:{raw:'Ớt tươi',symbol:'🌶️',tool:'Khay gia vị',vessel:'Khay ớt',toolIcon:'🥢',action:'Sơ chế ớt',instruction:'Vuốt ngang để xếp ớt vào chén 2 lượt',motions:2}};
+function $(x){return document.getElementById(x)}function money(n){return n.toLocaleString('vi-VN')+'đ'}function dish(id){return D.find(function(x){return x.id===id})}
+function dishArt(id){return '<img class="food-thumbnail" data-food-thumbnail="'+id+'" alt="" loading="lazy">';}
+function renderStock(){ $('stock').innerHTML=D.map(function(d){return '<div class="stock-item '+(d.stock<=1?'low':'')+'"><div class="stock-photo"><img class="food-thumbnail" data-food-thumbnail="'+d.id+'" alt="" loading="lazy"></div><b>'+d.name+'</b><small>Thành phẩm: '+d.stock+' phần</small><small class="raw-stock">Nguyên liệu: '+d.raw+' mẻ</small></div>'}).join('');var restock=$('restock');if(restock)restock.disabled=!D.some(function(d){return d.raw<=1;});}
+function restock(){var added=[];D.forEach(function(d){if(d.raw<=1){d.raw=5;added.push(d.name);}});if(!added.length){$('cooklog').textContent='Kho vẫn còn đủ nguyên liệu, chưa cần nhập thêm.';return;}renderStock();renderCook();$('cooklog').textContent='✓ Nhà cung cấp đã giao đủ nguyên liệu cho: '+added.join(', ')+'. Kho đã được bổ sung về 5 mẻ.';}
+function renderCook(){ $('recipe-tabs').innerHTML=D.map(function(d){return '<button class="recipe-tab '+(activeCook===d.id?'active':'')+'" data-recipe="'+d.id+'" '+(d.raw<=0?'disabled':'')+'><img class="food-thumbnail" data-food-thumbnail="'+d.id+'" alt="" loading="lazy"><span>'+d.name+'</span></button>'}).join('');Array.from(document.querySelectorAll('[data-recipe]')).forEach(function(b){b.onclick=function(){activeCook=b.dataset.recipe;loadedIngredient=false;motionCount=0;renderCook();};});renderBench();}
+function renderBench(){var d=dish(activeCook),r=recipes[activeCook];if(!d||!r)return;$('recipe-title').textContent=d.cook;$('recipe-subtitle').textContent='Nguyên liệu còn '+d.raw+' mẻ · thành phẩm đang có '+d.stock+' phần';$('recipe-tool').textContent=r.tool;window.ComTamFood3D?.setIngredient(activeCook);window.ComTamFood3D?.setEquipment(activeCook);$('ingredient-name').textContent=r.raw;$('ingredient-token').style.opacity=d.raw>0?'1':'.35';$('ingredient-token').style.pointerEvents=d.raw>0?'auto':'none';$('vessel-label').textContent=r.vessel;$('drop-label').textContent=loadedIngredient?'Đã cho nguyên liệu vào dụng cụ':'Thả nguyên liệu vào đây';$('dropzone').classList.toggle('loaded',loadedIngredient);$('motion-zone').hidden=!loadedIngredient;$('motion-title').textContent=r.action;$('motion-instruction').textContent=r.instruction;$('motion-count').textContent=motionCount+' / '+r.motions+' lượt';$('motion-meter-fill').style.width=(motionCount/r.motions*100)+'%';$('cooklog').textContent=d.raw>0?'Kéo '+r.raw.toLowerCase()+' vào '+r.vessel.toLowerCase()+', sau đó thao tác trực tiếp trên vùng bếp.':'Đã hết nguyên liệu cho món này.';}
+function finishCooking(){if(cookingLock)return;var d=dish(activeCook),r=recipes[activeCook];if(!d||d.raw<=0||!loadedIngredient)return;cookingLock=true;$('cooklog').textContent='♨️ '+r.action+'... món đang hoàn thiện trên bếp.';$('motion-zone').classList.add('active');setTimeout(function(){d.raw--;d.stock++;loadedIngredient=false;motionCount=0;cookingLock=false;$('motion-zone').classList.remove('active');renderStock();renderCook();render();$('cooklog').textContent='✓ '+d.name+' đã hoàn thành, đưa vào khay giữ nóng. Còn '+d.raw+' mẻ nguyên liệu.';},1700);}
+function render(){ $('menu').innerHTML=D.map(function(d){var wanted=ord.includes(d.id);return '<button class="dish '+(sel.includes(d.id)?'on ':'')+(d.stock<=0?'out-of-stock':'')+'" data-id="'+d.id+'" '+(!wanted||ready||d.stock<=0?'disabled':'')+'><span class="check">✓</span><span class="dish-art">'+dishArt(d.id)+'</span><span class="dish-name">'+d.name+'</span><span class="dish-price">'+money(d.price)+'</span><span class="dish-stock">'+(d.stock>0?'Còn '+d.stock+' phần':'Hết món · cần nấu')+'</span></button>'}).join('');Array.from(document.querySelectorAll('.dish')).forEach(function(b){b.onclick=function(){var id=b.dataset.id,i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else if(dish(id).stock>0)sel.push(id);render();plate();}}); }
+function plate(){var names=sel.length?sel.map(function(id){return dish(id).name}).join(' · '):'Chưa có món nào. Hãy chuẩn bị món khách gọi.';$('plate').textContent=names;if(window.ComTamFood3D)window.ComTamFood3D.setPlate(sel);else{window.comtamSelectedItems=sel;window.dispatchEvent(new CustomEvent('comtam-food-changed'));}}
+function fresh(){ord=O[Math.floor(Math.random()*O.length)];sel=[];ready=false;paid=0;packDone=false;var p=N[Math.floor(Math.random()*N.length)];$('customer').textContent=p[0];$('avatar').textContent=p[1];$('request').textContent='Cho mình '+ord.map(function(id){return dish(id).name.toLowerCase()}).join(', ')+' mang đi nhé!';$('price').textContent=money(total());$('paid').textContent='—';$('change').textContent='—';$('orderid').textContent='#CT-'+String(orderNo).padStart(3,'0');$('msg').textContent='Kiểm tra tồn kho, nấu thêm món còn thiếu rồi lên đơn.';$('cashmsg').textContent='Hoàn tất chế biến và đóng gói trước khi nhận tiền.';$('next').disabled=true;$('serve').disabled=false;var amounts=[total(),Math.ceil(total()/10000)*10000+10000,50000,100000].filter(function(v,i,a){return v>total()&&a.indexOf(v)===i});$('cash').innerHTML=amounts.map(function(v){return '<button class="cash" data-v="'+v+'">'+money(v)+'</button>'}).join('');Array.from(document.querySelectorAll('.cash')).forEach(function(b){b.onclick=function(){pay(+b.dataset.v)}});renderStock();renderCook();render();plate();$('rating').textContent=count?Math.min(5,4.7+count*.03).toFixed(1)+'/5':'5.0/5';}
+function total(){return ord.reduce(function(s,id){return s+dish(id).price},0)}
+function serve(){if(ready)return;if(!ord.every(function(id){return sel.includes(id)} )||sel.length!==ord.length){$('msg').textContent='Chưa đủ món trong đơn. Chỉ chọn được món đang còn trong kho.';return;}var box=document.querySelector('input[name="box"]:checked');var extras=Array.from(document.querySelectorAll('#packextras input:checked'));if(!box||extras.length===0){$('msg').textContent='Chọn loại hộp và ít nhất một món đồ dùng để đóng gói nhé.';return;}ord.forEach(function(id){dish(id).stock--;});ready=true;renderStock();renderCook();render();$('serve').disabled=true;$('msg').textContent='✓ Đã lên đủ món, cho vào '+box.value.toLowerCase()+', kèm '+extras.map(function(x){return x.value.toLowerCase()}).join(', ')+'. Đơn đã đóng gói!';$('cashmsg').textContent='Chọn số tiền khách đưa để tính tiền thối.';}
+function pay(v){if(!ready){$('cashmsg').textContent='Bạn cần chế biến và đóng gói xong trước nhé.';return;}paid=v;$('paid').textContent=money(v);$('change').textContent=money(v-total());earned+=total();count++;$('money').textContent=money(earned);$('served').textContent=count+' khách';$('cashmsg').textContent='✓ Đã thối lại '+money(v-total())+'. Cảm ơn khách!';$('next').disabled=false;Array.from(document.querySelectorAll('.cash')).forEach(function(b){b.disabled=true;});$('msg').textContent='Thanh toán thành công! Bếp sẵn sàng cho đơn tiếp theo.';$('rating').textContent=Math.min(5,4.7+count*.03).toFixed(1)+'/5';}
+
+var bench = $('kitchen-workbench'), token = $('ingredient-token'), dropzone = $('dropzone'), motionZone = $('motion-zone');
+function insideDropzone(event) {
+  var bounds = dropzone.getBoundingClientRect();
+  return event.clientX >= bounds.left && event.clientX <= bounds.right
+    && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+}
+function cancelDrag() {
+  token.classList.remove('dragging');
+  dropzone.classList.remove('over');
+  draggingToken = null;
+}
+function loadIngredient() {
+  if (loadedIngredient || cookingLock || dish(activeCook).raw <= 0) return;
+  loadedIngredient = true;
+  motionCount = 0;
+  renderBench();
+  $('cooklog').textContent = 'Đã đưa nguyên liệu vào ' + recipes[activeCook].vessel.toLowerCase() + '.';
+}
+token.addEventListener('keydown', function(event) {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  loadIngredient();
+});
+token.addEventListener('pointerdown', function(event) {
+  if (!event.isPrimary || event.button !== 0 || loadedIngredient || cookingLock || dish(activeCook).raw <= 0) return;
+  draggingToken = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  token.classList.add('dragging');
+  token.setPointerCapture(event.pointerId);
+});
+bench.addEventListener('pointermove', function(event) {
+  if (event.pointerId === draggingToken?.id) dropzone.classList.toggle('over', insideDropzone(event));
+});
+bench.addEventListener('pointerup', function(event) {
+  if (event.pointerId !== draggingToken?.id) return;
+  var tapped = event.pointerType !== 'mouse' && Math.hypot(event.clientX - draggingToken.x, event.clientY - draggingToken.y) < 8;
+  cancelDrag();
+  if (insideDropzone(event) || tapped) loadIngredient();
+  else $('cooklog').textContent = 'Kéo nguyên liệu thả đúng vào dụng cụ bếp nhé.';
+});
+token.addEventListener('lostpointercapture', function(event) {
+  if (event.pointerId === draggingToken?.id) cancelDrag();
+});
+function advanceCooking() {
+  if (!loadedIngredient || cookingLock) return;
+  motionCount++;
+  var recipe = recipes[activeCook];
+  $('motion-count').textContent = motionCount + ' / ' + recipe.motions + ' lượt';
+  $('motion-meter-fill').style.width = (motionCount / recipe.motions * 100) + '%';
+  if (motionCount >= recipe.motions) finishCooking();
+  else $('cooklog').textContent = 'Đúng rồi. Tiếp tục ' + recipe.action.toLowerCase() + '.';
+}
+$('motion-action').addEventListener('click', advanceCooking);
+motionZone.addEventListener('pointerdown', function(event) {
+  if (!event.isPrimary || !loadedIngredient || cookingLock || event.target.closest('button')) return;
+  gestureStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  motionZone.setPointerCapture(event.pointerId);
+});
+motionZone.addEventListener('pointerup', function(event) {
+  if (event.pointerId !== gestureStart?.id) return;
+  var distance = Math.hypot(event.clientX - gestureStart.x, event.clientY - gestureStart.y);
+  gestureStart = null;
+  if (!loadedIngredient || cookingLock) return;
+  if (distance >= 35) advanceCooking();
+  else $('cooklog').textContent = 'Vuốt rõ hơn một chút để thao tác với dụng cụ bếp.';
+});
+motionZone.addEventListener('lostpointercapture', function(event) {
+  if (event.pointerId === gestureStart?.id) gestureStart = null;
+});
+$('restock').onclick=restock;
+$('serve').onclick=serve;$('clear').onclick=function(){if(!ready){sel=[];render();plate();$('msg').textContent='Đã bỏ lựa chọn trên đĩa. Tồn kho vẫn được giữ nguyên.';}};$('next').onclick=function(){if(ready&&paid){orderNo++;fresh();}};fresh();
+})();
+</script>
+<script type="module" src="/comtam-food-3d.js"></script><script type="module" src="/comtam-3d.js"></script></body>
+</html>
