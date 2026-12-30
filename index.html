@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Một góc nhỏ cho những lời chưa nói, những bản nhạc dịu dàng và những câu chuyện tuổi học trò.">
+  <meta property="og:title" content="THCS Huỳnh Tấn Phát Confession">
+  <meta property="og:description" content="Chào mừng đến góc nhỏ của học sinh HTP 🫶">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#fcf6f4">
+  <title>THCS Huỳnh Tấn Phát Confession</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script src="feedback.js" type="module"></script>
+  <script src="approved-feedback.js" type="module"></script>
+  <script src="lost-and-found.js" type="module"></script>
+  <script src="comtam-display.js" type="module"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 8.7c0 4.2-8.8 9.5-8.8 9.5S3.2 12.9 3.2 8.7a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></symbol>
+    <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6.5" cy="17.5" rx="2.5" ry="2"/><ellipse cx="17.5" cy="15.5" rx="2.5" ry="2"/></symbol>
+    <symbol id="icon-headphones" viewBox="0 0 24 24"><path d="M4.5 13V11a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="12" width="4" height="7" rx="2"/><rect x="16.5" y="12" width="4" height="7" rx="2"/><path d="M7.5 19c.8 1.1 2.2 1.7 4.5 1.7h1.5"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21Z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24"><path d="M20 11.5a7.7 7.7 0 0 1-8 7.5 8.4 8.4 0 0 1-3.2-.6L4 20l1.2-4a7.2 7.2 0 0 1-1.2-4.5A7.7 7.7 0 0 1 12 4a7.7 7.7 0 0 1 8 7.5Z"/><path d="M8.5 11.5h7"/></symbol>
+    <symbol id="icon-search-person" viewBox="0 0 24 24"><circle cx="8" cy="5" r="2.5"/><path d="m3 21 2-5 1-5m0 0 3-2 3 3 3-1m-9 0-3 3m3 1 5 2 2 4"/><circle cx="17" cy="8" r="3"/><path d="m19.1 10.1 2.9 2.9"/></symbol>
+    <symbol id="icon-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4m-4 8h4m10-8h4m-4 8h4"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="2.6"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v15m-5-5 5 5 5-5"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#home" aria-label="THCS Huỳnh Tấn Phát Confession, trang chủ">
+        <span class="brand-icon"><svg aria-hidden="true"><use href="#icon-heart"/></svg></span>
+        THCS Huỳnh Tấn Phát Confession
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#home" aria-current="location">Trang chủ</a>
+        <a href="#playlist">Playlist</a>
+        <a href="#confession">Gửi confession</a>
+        <a href="#feedback">Góp ý</a>
+        <a href="#entertainment">Giải trí</a>
+        <a href="#com-tam-game">Quán Cơm Tấm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="welcome-title">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1 id="welcome-title">THCS HUỲNH TẤN PHÁT CONFESSION</h1>
+          <p class="welcome">Chào mừng đến góc nhỏ của học sinh HTP 🫶</p>
+          <p class="hero-slogan" lang="en">Education and dreams will always be worth it.</p>
+          <a class="scroll-link" href="#playlist" aria-label="Cuộn đến danh sách nhạc"><svg aria-hidden="true"><use href="#icon-down"/></svg></a>
+        </div>
+        <img class="hero-art" src="https://static.wixstatic.com/media/c9a102_69acd11b019f45a4b79ff37f87afa86e~mv2.png" width="1376" height="768" alt="Một cuốn sách mở đặt trên chồng sách dưới ánh nắng." fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="playlist-section" id="playlist" aria-labelledby="playlist-title">
+      <div class="section-heading">
+        <span class="section-icon"><svg aria-hidden="true"><use href="#icon-headphones"/></svg></span>
+        <h2 id="playlist-title">Playlist của tuần lễ</h2>
+        <p>Relax cùng tớ nhée</p>
+      </div>
+      <ol class="playlist">
+        <li class="track track-featured" id="track-1">
+          <span class="track-art" aria-hidden="true"><svg><use href="#icon-music"/></svg></span>
+          <div class="track-details"><h3>We Don't Talk Anymore</h3><p>Charlie Puth ft. Selena Gomez</p></div>
+          <div class="spotify-embed-host" id="spotify-embed-shell" aria-hidden="true"><div id="spotify-embed-host"></div></div>
+          <div class="spotify-player-controls" id="spotify-player-controls"></div>
+        </li>
+        <li class="track" id="track-2">
+          <span class="track-art" aria-hidden="true"><svg><use href="#icon-music"/></svg></span>
+          <div class="track-details"><h3>Một Lá Thư</h3><p>Giai điệu hoài niệm</p></div>
+          <audio controls preload="none" src="audio/mot-la-thu.wav" aria-label="Một Lá Thư"></audio>
+        </li>
+        <li class="track" id="track-3">
+          <span class="track-art" aria-hidden="true"><svg><use href="#icon-music"/></svg></span>
+          <div class="track-details"><h3>Ngày Có Nắng</h3><p>Piano trong trẻo</p></div>
+          <audio controls preload="none" src="audio/ngay-co-nang.wav" aria-label="Ngày Có Nắng"></audio>
+        </li>
+        <li class="track" id="track-4">
+          <span class="track-art" aria-hidden="true"><svg><use href="#icon-music"/></svg></span>
+          <div class="track-details"><h3>Bên Khung Cửa</h3><p>Giai điệu chậm rãi</p></div>
+          <audio controls preload="none" src="audio/ben-khung-cua.wav" aria-label="Bên Khung Cửa"></audio>
+        </li>
+        <li class="track" id="track-5">
+          <span class="track-art" aria-hidden="true"><svg><use href="#icon-music"/></svg></span>
+          <div class="track-details"><h3>Hẹn Gặp Lại</h3><p>Piano êm dịu</p></div>
+          <audio controls preload="none" src="audio/hen-gap-lai.wav" aria-label="Hẹn Gặp Lại"></audio>
+        </li>
+      </ol>
+      <p class="player-message" role="status"></p>
+    </section>
+
+    <div class="letter-section">
+      <section class="letter-card confession-card" id="confession" aria-labelledby="confession-title">
+        <span class="section-icon"><svg aria-hidden="true"><use href="#icon-mail"/></svg></span>
+        <h2 id="confession-title">Mục gửi Confession / Pass đồ 💌</h2>
+        <p>Một lời chưa kịp nói, một chuyện nhỏ ở trường, hay một điều bạn muốn gửi đến ai đó.</p>
+        <iframe class="confession-embed" title="Biểu mẫu gửi confession" src="https://docs.google.com/forms/d/e/1FAIpQLSfMfXXQou_o6c0AMl8P2fwucFg2BFN0KpEIuWG9_jbVR1bVNw/viewform?embedded=true" loading="lazy"></iframe>
+        <a class="confession-fallback" href="https://docs.google.com/forms/d/e/1FAIpQLSfMfXXQou_o6c0AMl8P2fwucFg2BFN0KpEIuWG9_jbVR1bVNw/viewform" target="_blank" rel="noopener">Mở biểu mẫu trong tab mới</a>
+      </section>
+      <section class="letter-card feedback-card" id="feedback" aria-labelledby="feedback-title">
+        <span class="section-icon"><svg aria-hidden="true"><use href="#icon-message"/></svg></span>
+        <h2 id="feedback-title">Góc góp ý</h2>
+        <p>Bạn muốn góc nhỏ này có thêm điều gì? Chia sẻ ý tưởng để chúng mình cùng làm tốt hơn nhé.</p>
+        <div class="feedback-layout">
+          <div>
+            <p class="feedback-status" id="feedback-status" role="status"></p>
+            <form class="feedback-form" data-form-id="cab3ef8e-4f5b-4e89-b3d7-a5065eca586c" aria-labelledby="feedback-title" novalidate hidden>
+              <div class="feedback-fields"></div>
+              <p class="feedback-error" role="alert"></p>
+              <button class="form-link secondary" type="submit">Gửi góp ý</button>
+            </form>
+            <noscript><p>Bật JavaScript để gửi góp ý ngay trên trang.</p></noscript>
+          </div>
+          <section class="approved-feedback" aria-labelledby="approved-feedback-title" data-collection="ApprovedFeedback">
+            <h3 id="approved-feedback-title">Đã được duyệt</h3>
+            <div class="approved-current" role="status" aria-atomic="true">
+              <p class="approved-number" hidden></p>
+              <p class="approved-text">Đang tải góp ý đã duyệt…</p>
+            </div>
+            <div class="approved-controls" role="group" aria-label="Chuyển giữa các góp ý đã duyệt" hidden>
+              <button type="button" class="approved-previous" aria-label="Góp ý trước"><svg aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+              <button type="button" class="approved-next" aria-label="Góp ý tiếp theo"><svg aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="letter-card lost-card" id="lost-and-found" aria-labelledby="lost-title" data-collection="LostAndFound">
+        <span class="section-icon"><svg aria-hidden="true"><use href="#icon-search-person"/></svg></span>
+        <h2 id="lost-title">Góc tìm đồ</h2>
+        <p>Đăng tin tìm đồ thất lạc ở trường. Tin sẽ hiển thị ngay sau khi gửi.</p>
+        <div class="feedback-layout">
+          <form class="lost-form" method="post" aria-labelledby="lost-title">
+            <div>
+              <label class="feedback-label" for="lost-item-name">Đồ cần tìm</label>
+              <input class="feedback-field" id="lost-item-name" name="title" maxlength="100" required>
+            </div>
+            <div>
+              <label class="feedback-label" for="lost-description">Miêu tả</label>
+              <textarea class="feedback-field" id="lost-description" name="description" maxlength="1200" required></textarea>
+            </div>
+            <div>
+              <label class="feedback-label" for="lost-date">Ngày mất</label>
+              <input class="feedback-field" type="date" id="lost-date" name="lostDate" required>
+            </div>
+            <div>
+              <label class="feedback-label" for="lost-contact">Liên hệ</label>
+              <input class="feedback-field" id="lost-contact" name="contact" maxlength="160" aria-describedby="lost-contact-help" required>
+              <small class="lost-help" id="lost-contact-help">Thông tin này sẽ công khai. Bạn có thể ghi lớp hoặc nơi nhận lại đồ.</small>
+            </div>
+            <div>
+              <label class="feedback-label" for="lost-photo">Ảnh đồ vật <span>(không bắt buộc)</span></label>
+              <input class="feedback-field lost-file" type="file" id="lost-photo" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="lost-photo-help">
+              <small class="lost-help" id="lost-photo-help">JPG, PNG hoặc WebP, tối đa 12 MB.</small>
+            </div>
+            <button class="form-link" type="submit" disabled>Đăng tin tìm đồ</button>
+            <p class="lost-submit-status" role="status"></p>
+            <noscript><p>Bật JavaScript để đăng và xem tin tìm đồ.</p></noscript>
+          </form>
+          <section class="approved-feedback lost-board" aria-labelledby="lost-board-title">
+            <h3 id="lost-board-title">Tin tìm đồ</h3>
+            <p class="lost-list-status" role="status">Đang tải tin tìm đồ…</p>
+            <ul class="lost-list"></ul>
+            <button class="form-link secondary lost-more" type="button" hidden>Xem thêm</button>
+          </section>
+        </div>
+      </section>
+      <section class="letter-card entertainment-card" id="entertainment" aria-labelledby="entertainment-title">
+        <div id="film-library">
+          <span class="section-icon"><svg aria-hidden="true"><use href="#icon-film"/></svg></span>
+          <h2 id="entertainment-title">Góc giải trí</h2>
+          <div class="entertainment-grid" id="film-grid">
+            <button class="film-card" type="button" data-film-id="hoc-ba-tai-phiet" data-player-url="https://www.youtube.com/embed/2Wh5TM_cET0?autoplay=1&amp;rel=0" data-watch-url="https://www.youtube.com/watch?v=2Wh5TM_cET0" data-player-ratio="portrait" aria-label="Xem Học bá nghèo vào lớp tài phiệt, tập 1">
+              <img src="https://img.youtube.com/vi/2Wh5TM_cET0/hqdefault.jpg" alt="Ảnh xem trước Học bá nghèo vào lớp tài phiệt, tập 1" loading="lazy">
+              <span class="film-title">Học bá nghèo vào lớp tài phiệt</span>
+              <span class="film-episodes">YouTube Shorts · Tập 1 · chưa tìm thấy tập tiếp theo từ kênh đăng</span>
+            </button>
+            <button class="film-card" type="button" data-film-id="youtube-nazll-ycmxcm" data-player-url="https://www.youtube.com/embed/NAZllYCMxCM?autoplay=1&amp;rel=0" data-watch-url="https://youtu.be/NAZllYCMxCM" data-player-ratio="landscape" aria-label="Xem Cả nhà tôi đều có thân phận bí mật, tập 1 đến 8">
+              <img src="https://img.youtube.com/vi/NAZllYCMxCM/hqdefault.jpg" alt="Poster Cả nhà tôi đều có thân phận bí mật, lấy từ hình thu nhỏ video YouTube" loading="lazy">
+              <span class="film-title">Cả nhà tôi đều có thân phận bí mật</span>
+              <span class="film-episodes">Video · Tập 1–8</span>
+            </button>
+          </div>
+        </div>
+        <div class="film-view" id="film-view" hidden>
+          <button class="film-back" id="film-back" type="button" aria-label="Quay lại danh sách phim">← Quay lại</button>
+          <button class="film-rotate" id="film-rotate" type="button" aria-pressed="false">⟳ Xoay ngang</button>
+          <div class="film-player">
+            <iframe id="film-iframe" title="Trình phát phim" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <p class="film-source-fallback" id="film-source-fallback" hidden>Không phát được trong khung nhúng? <a id="film-watch-link" href="#" target="_blank" rel="noopener noreferrer">Mở phim trên nền tảng chính thức</a>.</p>
+          <section class="film-comments" aria-labelledby="film-comments-title">
+            <h3 id="film-comments-title">Bình luận</h3>
+            <form id="film-comment-form">
+              <label class="sr-only" for="film-comment-name">Biệt danh</label>
+              <input id="film-comment-name" name="nickname" type="text" maxlength="24" placeholder="Biệt danh" required>
+              <label class="sr-only" for="film-comment-text">Nội dung bình luận</label>
+              <textarea id="film-comment-text" name="comment" maxlength="400" rows="3" placeholder="Viết bình luận..." required></textarea>
+              <button type="submit" id="film-comment-submit">Gửi bình luận</button>
+              <p id="film-comment-status" role="status" aria-live="polite"></p>
+            </form>
+            <div id="film-comment-list" class="film-comment-list" aria-live="polite">
+              <p class="film-comment-empty">Đang tải bình luận…</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="letter-card comtam-card" id="com-tam-game" aria-labelledby="comtam-title">
+        <div class="comtam-heading">
+          <span class="section-icon" aria-hidden="true"><span class="comtam-emoji">🍚</span></span>
+          <div>
+            <h2 id="comtam-title">Quán Cơm Tấm Sài Gòn</h2>
+            <p>Tự tay quản lý quán cơm tấm của mình: nhận món, chuẩn bị nguyên liệu, nấu nướng, bày đĩa, đóng gói và thanh toán cho khách.</p>
+          </div>
+        </div>
+        <div class="comtam-app-shell" id="comtam-player">
+          <div class="comtam-frame-heading">
+            <strong>Ca làm hôm nay</strong><span>Trải nghiệm quản lý quán cơm tấm ngay tại đây</span>
+            <button class="comtam-action comtam-landscape" type="button" aria-controls="comtam-player" hidden>Xoay ngang</button>
+          </div>
+          <p class="comtam-rotate-hint" role="status">Xoay điện thoại sang ngang để có thêm chỗ chơi.</p>
+          <iframe class="comtam-app-frame" src="/comtam-mini-game.html" title="Trò chơi Quán Cơm Tấm Sài Gòn" loading="lazy" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+        </div>
+        <p class="comtam-note">Trò chơi do website tự xây dựng. <a href="/comtam-mini-game.html" target="_blank" rel="noopener noreferrer">Mở riêng trò chơi</a> nếu khung hiển thị không phù hợp với thiết bị.</p>
+      </section>
+      
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="#home" aria-label="THCS Huỳnh Tấn Phát Confession, về đầu trang">
+      <span class="brand-icon"><svg aria-hidden="true"><use href="#icon-heart"/></svg></span>
+      THCS Huỳnh Tấn Phát Confession
+    </a>
+    <p>Một góc nhỏ cho những câu chuyện tuổi học trò.</p>
+  </footer>
+
+  <template id="player-template">
+    <div class="player">
+      <input class="seek" type="range" min="0" max="1000" value="0" disabled>
+      <span class="time">0:00</span>
+      <button class="play-toggle" type="button"><svg aria-hidden="true"><use href="#icon-play"/></svg></button>
+    </div>
+  </template>
+  <script type="module" src="/film-comments.js"></script>
+</body>
+</html>
